@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "IslamicQnaPoC"
+version = "0.1.0"
+description = "Modular ingestion pipeline for Islamic Q&A and shubuhat RAG sources."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Ansary", email = "ansary@example.com"},
+]
+keywords = ["rag", "islamic", "qna", "scraping", "qdrant"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "httpx>=0.27",
+    "playwright>=1.45",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.2",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.3",
+    "typer>=0.12",
+    "loguru>=0.7",
+    "python-dotenv>=1.0",
+    "tenacity>=9.0",
+    "jsonlines>=4.0",
+    "qdrant-client>=1.10",
+    "pymupdf>=1.24",
+    "pdfplumber>=0.11",
+    "Pillow>=10.4",
+    "pytesseract>=0.3",
+    "pdf2image>=1.17",
+    "sentence-transformers>=3.0",
+    "langdetect>=1.0.9",
+    "python-slugify>=8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[project.scripts]
+qna-poc = "islamic_qna_poc.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

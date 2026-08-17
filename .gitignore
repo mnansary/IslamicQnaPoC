@@ -1,0 +1,76 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.egg-info/
+.eggs/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.dmypy.json
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+secrets/
+*.key
+*.pem
+
+# Logs
+*.log
+logs/
+
+# Data directories — ALL downloaded, parsed, generated, and embedding artifacts
+# are kept out of git. Only the directory structure (via .gitkeep) is tracked.
+data/raw/**
+data/parsed/**
+data/normalized/**
+data/generated/**
+data/embeddings/**
+data/cookies/**
+data/browser_profile/**
+!data/raw/.gitkeep
+!data/parsed/.gitkeep
+!data/normalized/.gitkeep
+!data/generated/.gitkeep
+!data/embeddings/.gitkeep
+
+# Playwright / browser artifacts
+data/browser_profile/
+*.har
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.pdf
+
+# Build / distribution
+build/
+dist/
+*.whl
+*.tar.gz
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary / scratch
+*.tmp
+*.bak
+scratch/
